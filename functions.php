@@ -25,6 +25,7 @@ $unipro_includes = array(
 	'inc/rest.php',
 	'inc/enquiry.php',
 	'inc/schema.php',
+	'inc/seeder.php',
 );
 
 foreach ( $unipro_includes as $unipro_file ) {
