@@ -22,6 +22,7 @@ $unipro_includes = array(
 	'inc/routing.php',
 	'inc/template-tags.php',
 	'inc/tracking.php',
+	'inc/rest.php',
 );
 
 foreach ( $unipro_includes as $unipro_file ) {
