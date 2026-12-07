@@ -1,0 +1,16 @@
+/*
+Theme Name:        UniPro – University Programmes
+Theme URI:         https://github.com/
+Author:            Kenil Shah
+Description:       Classic theme for the University website practical: Programs CPT, React meta panel, custom /programmes routing, Interactivity API filter, lead form popup and click tracking to a JSON Lines log. No plugins required.
+Version:           1.0.0
+Requires at least: 6.6
+Tested up to:      6.9
+Requires PHP:      7.4
+License:           GPL-2.0-or-later
+License URI:       https://www.gnu.org/licenses/gpl-2.0.html
+Text Domain:       unipro
+Tags:              education, custom-logo, custom-menu, featured-images
+*/
+
+/* Styles live in assets/css/main.css (enqueued in inc/setup.php). */
