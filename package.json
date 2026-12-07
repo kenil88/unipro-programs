@@ -1,0 +1,18 @@
+{
+	"name": "unipro",
+	"version": "1.0.0",
+	"private": true,
+	"description": "UniPro theme: React admin UI for the Programs CPT.",
+	"license": "GPL-2.0-or-later",
+	"scripts": {
+		"build": "wp-scripts build admin=./src/admin/index.js --output-path=build",
+		"start": "wp-scripts start admin=./src/admin/index.js --output-path=build",
+		"build:offline": "node bin/build-offline.mjs",
+		"lint:js": "wp-scripts lint-js src assets/js",
+		"lint:css": "wp-scripts lint-style \"src/**/*.css\" \"assets/css/*.css\"",
+		"test:php": "php tests/test-tracking-validation.php"
+	},
+	"devDependencies": {
+		"@wordpress/scripts": "^30.0.0"
+	}
+}
