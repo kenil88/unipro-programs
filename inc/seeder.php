@@ -271,6 +271,7 @@ function unipro_seed_content() {
 	$privacy_id = (int) get_option( 'wp_page_for_privacy_policy' );
 	if ( ! $privacy_id || 'publish' !== get_post_status( $privacy_id ) ) {
 		$privacy_id = unipro_seed_page( __( 'Privacy', 'unipro' ), 'privacy', $lorem );
+		update_option( 'wp_page_for_privacy_policy', $privacy_id );
 	}
 
 	update_option( 'unipro_apply_page_id', $pages['apply'] );
