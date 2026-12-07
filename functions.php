@@ -23,6 +23,7 @@ $unipro_includes = array(
 	'inc/template-tags.php',
 	'inc/tracking.php',
 	'inc/rest.php',
+	'inc/enquiry.php',
 );
 
 foreach ( $unipro_includes as $unipro_file ) {
