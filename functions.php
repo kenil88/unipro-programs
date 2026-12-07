@@ -18,6 +18,7 @@ $unipro_includes = array(
 	'inc/post-types.php',
 	'inc/meta.php',
 	'inc/routing.php',
+	'inc/template-tags.php',
 	'inc/tracking.php',
 );
 
