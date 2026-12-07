@@ -24,6 +24,7 @@ $unipro_includes = array(
 	'inc/tracking.php',
 	'inc/rest.php',
 	'inc/enquiry.php',
+	'inc/schema.php',
 );
 
 foreach ( $unipro_includes as $unipro_file ) {
