@@ -15,6 +15,7 @@ define( 'UNIPRO_DIR', get_template_directory() );
 
 $unipro_includes = array(
 	'inc/helpers.php',
+	'inc/post-types.php',
 );
 
 foreach ( $unipro_includes as $unipro_file ) {
