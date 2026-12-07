@@ -17,6 +17,7 @@ $unipro_includes = array(
 	'inc/helpers.php',
 	'inc/post-types.php',
 	'inc/meta.php',
+	'inc/routing.php',
 );
 
 foreach ( $unipro_includes as $unipro_file ) {
