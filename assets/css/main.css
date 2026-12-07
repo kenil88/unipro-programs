@@ -1519,3 +1519,7 @@ p {
 		padding-inline: 20px;
 	}
 }
+
+.page-banner__crumbs {
+	margin-bottom: 16px;
+}
