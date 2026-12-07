@@ -1,6 +1,6 @@
 # UniPro – University Programmes theme
 
-A classic WordPress theme built for the WordPress practical test. It turns the *University Website* Figma into a responsive site and adds a **Programs module**:
+A classic WordPress theme built for the WordPress practical test. It turns the _University Website_ Figma into a responsive site and adds a **Programs module**:
 
 - `program` post type with the `program-type` taxonomy
 - React meta box built with `@wordpress/element` and `@wordpress/scripts`
@@ -12,12 +12,12 @@ A classic WordPress theme built for the WordPress practical test. It turns the *
 
 No plugins are used. Everything is in the theme.
 
-| Figma screen | Where |
-|---|---|
-| Home page | `front-page.php` |
+| Figma screen                        | Where                                                                                 |
+| ----------------------------------- | ------------------------------------------------------------------------------------- |
+| Home page                           | `front-page.php`                                                                      |
 | Related programmes screen (UG / PG) | `/programmes/undergraduate`, `/programmes/postgraduate` (`taxonomy-program-type.php`) |
-| Lead form popup | `template-parts/enquiry-modal.php` (opens from **Enquire now**) |
-| Thank you screen | success state of the same popup |
+| Lead form popup                     | `template-parts/enquiry-modal.php` (opens from **Enquire now**)                       |
+| Thank you screen                    | success state of the same popup                                                       |
 
 ---
 
@@ -25,7 +25,7 @@ No plugins are used. Everything is in the theme.
 
 Requirements: WordPress **6.6+** (Interactivity API and script modules), PHP **7.4+**.
 
-1. Copy or clone this folder to `wp-content/themes/unipro` (or upload the zip under *Appearance → Themes → Add New → Upload*).
+1. Copy or clone this folder to `wp-content/themes/unipro` (or upload the zip under _Appearance → Themes → Add New → Upload_).
 2. Activate **UniPro – University Programmes**.
 
 On activation the theme:
@@ -36,8 +36,8 @@ On activation the theme:
 - registers the rewrite rules and flushes them
 - schedules the daily log cleanup
 
-3. *Settings → Permalinks* should be **Post name** (any pretty structure works).
-4. Optional: *Appearance → Customize → Site Identity* to upload the university logo, and *UniPro: links & contact* to set the Apply URL, phone, address and social links.
+3. _Settings → Permalinks_ should be **Post name** (any pretty structure works).
+4. Optional: _Appearance → Customize → Site Identity_ to upload the university logo, and _UniPro: links & contact_ to set the Apply URL, phone, address and social links.
 
 Re-run the sample data at any time from **Programs → Sample data**, or with WP-CLI: `wp unipro seed`.
 Programmes that already exist are skipped. A WXR export of the sample data is supplied separately (`unipro-sample-data.xml`).
@@ -55,7 +55,7 @@ npm run lint:css
 npm run test:php     # tracking helper + validation tests (no WordPress needed)
 ```
 
-`npm run build:offline` (`bin/build-offline.mjs`) produces the same three files with esbuild. It maps `@wordpress/*` imports to the `wp.*` globals the same way the dependency-extraction plugin does. The committed `build/` was produced this way.
+The committed `build/` was compiled with `npm run build` (@wordpress/scripts). `npm run build:offline` is an esbuild fallback for machines without the npm packages.
 
 ## Folder structure
 
@@ -99,24 +99,26 @@ unipro/
 ## How it works
 
 ### Content structure and fields
-- The CPT is `program` (label *Programs*), with `has_archive` and rewrite slug `programmes`. The taxonomy is the hierarchical `program-type`.
+
+- The CPT is `program` (label _Programs_), with `has_archive` and rewrite slug `programmes`. The taxonomy is the hierarchical `program-type`.
 - Meta is registered with `register_post_meta()` and `show_in_rest => true`:
   - `_program_academic_year` (string)
   - `_program_duration` (string)
   - `_program_content_sections`: an array of `{title, description, image_id}` with a REST schema
 - The **meta box** is a React app with custom styling: cards, states, badges and focus rings.
-- The repeater supports **add / remove / reorder** (drag handle *and* up/down buttons) and **collapse / expand** (per row and all at once). Images come from the media library (`wp.media`).
+- The repeater supports **add / remove / reorder** (drag handle _and_ up/down buttons) and **collapse / expand** (per row and all at once). Images come from the media library (`wp.media`).
 - **Saving**: React mirrors its state into a hidden JSON field. `save_post_program` verifies the nonce, skips autosaves and revisions, checks `current_user_can( 'edit_post' )`, then sanitizes every key:
   - academic year and duration are trimmed and limited to 40 characters
   - sections keep known keys only, `image_id` must be an image attachment, empty rows are dropped, maximum 20 rows
 - Validation warnings appear inline in the UI and as an admin notice.
 
 ### Routing
-| URL | Template |
-|---|---|
-| `/programmes` | `archive-program.php`: all programmes, one heading per type |
-| `/programmes/undergraduate` · `/programmes/postgraduate` | `taxonomy-program-type.php` |
-| `/programmes/{slug}` | `single-program.php` |
+
+| URL                                                      | Template                                                    |
+| -------------------------------------------------------- | ----------------------------------------------------------- |
+| `/programmes`                                            | `archive-program.php`: all programmes, one heading per type |
+| `/programmes/undergraduate` · `/programmes/postgraduate` | `taxonomy-program-type.php`                                 |
+| `/programmes/{slug}`                                     | `single-program.php`                                        |
 
 - Type URLs get explicit `top` rewrite rules built from the stored term slugs, so they are matched before the CPT single rule.
 - `term_link` is filtered so term links point to the pretty URL.
@@ -127,6 +129,7 @@ unipro/
 - `document_title_parts` and the breadcrumbs follow the context (Home › Programmes › Type › Programme).
 
 ### Reusable card
+
 `unipro_program_card( $post_id, $args )` (and `unipro_get_program_card()`) wraps `get_template_part( 'template-parts/program-card', null, $args )`. It can be used on any page.
 
 - The card shows only the image, title, academic year and duration.
@@ -135,6 +138,7 @@ unipro/
 - The grid is 3 / 2 / 1 columns.
 
 ### Interactivity API filter
+
 - `programs-listing.php` seeds the `unipro/programs` state with `wp_interactivity_state()`.
 - It renders real links with `data-wp-on--click`, `data-wp-class--is-active` and `data-wp-bind--aria-current`, so without JS they are normal links.
 - With JS the store does the following:
@@ -147,6 +151,7 @@ unipro/
 - Responses are cached per type in the browser, and server-side in transients.
 
 ### Click tracking
+
 - **Helper**: `unipro_track_payload()` builds the array. `unipro_track_attr()` returns the escaped attribute, and `unipro_the_track_attr()` echoes it. Both use `esc_attr( wp_json_encode() )`, so templates never build JSON by hand. Menu links get the payload through `nav_menu_link_attributes`.
 - **Tracked elements**: programme card links, filter items, breadcrumb links, the programme-type link on the detail page, Back to programmes, Apply now and Enquire now. Header, footer, slider and popup controls are tracked too.
 - **Front end** (`assets/js/tracking.js`): one delegated capture-phase listener on `document`. It finds `closest('[data-track]')`, runs `JSON.parse` in try/catch (invalid JSON is ignored) and sends with `navigator.sendBeacon`, falling back to `fetch` with `keepalive`. Navigation is never blocked and failures are silent. Cards rendered by the filter are covered without re-binding.
@@ -160,6 +165,7 @@ unipro/
   - the server adds `timestamp` (ISO 8601, UTC) and `page_url` (path only; the query string is stripped so no emails or IDs are logged)
 
 **Why the route is public** (`permission_callback => '__return_true'`): anonymous visitors generate the clicks. It is protected by:
+
 1. a page nonce (`_utn`, action `unipro_track`); invalid → **403**
 2. a per-visitor rate limit (120/min, keyed by a salted hash of the IP; the IP itself is never stored) → **429**
 3. the 2 KB body limit
@@ -169,9 +175,11 @@ unipro/
 The nonce can be relaxed with `add_filter( 'unipro_track_require_nonce', '__return_false' )` if full-page caching keeps pages longer than the nonce lifetime.
 
 ### Where the tracking log is stored
+
 ```
 wp-content/uploads/logs/data-track-YYYY-MM-DD.log
 ```
+
 - The brief asks for both "`data-track.log`" and daily files, so the daily file is named `data-track-` plus the date.
 - The directory is created automatically with an `index.php`, an `.htaccess` deny rule (Apache) and a `web.config` deny rule (IIS).
 - On **nginx** add: `location ~* /wp-content/uploads/logs/ { deny all; }`
@@ -181,6 +189,7 @@ wp-content/uploads/logs/data-track-YYYY-MM-DD.log
 - Logs are git-ignored. A sample log file is shared separately.
 
 ### Sample log lines
+
 Real lines captured on a local install by clicking through the site:
 
 ```
@@ -199,6 +208,7 @@ Real lines captured on a local install by clicking through the site:
 ```
 
 ### Lead form popup
+
 - **Enquire now** (and any `[data-enquiry-open]` element) opens a native `<dialog>`, with the programme and level pre-selected.
 - The selects are dependent: Level → Programme and Country → City.
 - Client-side validation runs first, then `POST /wp-json/programs/v1/enquiry`, which is protected by:
@@ -210,6 +220,7 @@ Real lines captured on a local install by clicking through the site:
 - On success the form is replaced by the Thank-you alert from the Figma.
 
 ### Bonus items
+
 - **Caching**: transient caching of programme ID queries and REST results, invalidated on save or term change.
 - **JSON-LD**: `Course` + `BreadcrumbList` on detail pages.
 - **Unit tests**: `tests/test-tracking-validation.php` (17 assertions, runs without WordPress).
@@ -228,7 +239,7 @@ Real lines captured on a local install by clicking through the site:
 ## Known limitations
 
 - Slider images 2 and 3 and the home "Careers" copy are placeholders. Replace them with the final Figma exports (`unipro_hero_slides` filter, or edit `front-page.php`).
-- The text wordmark is shown until a logo is uploaded under *Site Identity*.
+- The text wordmark is shown until a logo is uploaded under _Site Identity_.
 - Country and City are a short static list (`unipro_enquiry_options` filter).
 - Server-side Interactivity directive processing is not used (classic templates). The initial markup is rendered to match the state instead.
 
