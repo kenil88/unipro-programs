@@ -15,6 +15,8 @@ define( 'UNIPRO_DIR', get_template_directory() );
 
 $unipro_includes = array(
 	'inc/helpers.php',
+	'inc/setup.php',
+	'inc/customizer.php',
 	'inc/post-types.php',
 	'inc/meta.php',
 	'inc/routing.php',
