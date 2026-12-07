@@ -1,0 +1,17 @@
+# Dependencies
+node_modules/
+vendor/
+
+# Logs (tracking logs are shared separately, never committed)
+*.log
+logs/
+npm-debug.log*
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Build caches (build/ itself IS committed – see README)
+.cache/
